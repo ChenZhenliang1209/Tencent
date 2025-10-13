@@ -203,7 +203,7 @@ def main(zone_id, ipm_id):
     logging.info("检查到EdgeOne白名单有更新，开始更新...")
     if update_whitelist_to_sg(ipm_id, ips[:100]):
         #如果回源IP源站更新成功，则通知EO确认已更新
-        # confirm_eo_whitelist_update(zone_id)
+        confirm_eo_whitelist_update(zone_id)
         logger.info("EdgeOne白名单更新完成...")
         logger.info("当前白名单ip如下：")
         for ip in get_current_eo_white_list(zone_id):
@@ -213,7 +213,6 @@ def main(zone_id, ipm_id):
 
 
 if __name__ == "__main__":
-    # zone_id = "zone-2jn6ehw3ugk2"
     zone_id = "zone-xxx"
     ipm_id = "ipm-xxx"
     # 实例化一个认证对象，入参需要传入腾讯云账户 SecretId 和 SecretKey，此处还需注意密钥对的保密
